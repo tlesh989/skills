@@ -34,11 +34,13 @@ The PR base is the one in the repo's instructions; if none is stated, the GitHub
 
 ```bash
 git fetch origin
-git rebase origin/<base>
+git rebase --autostash origin/<base>
 ```
 
-- Uncommitted work blocks a rebase: `git stash push -u` first and `git stash pop` once the rebase
-  has finished. If the pop conflicts, resolve it and tell the user; never drop the stash.
+- `--autostash` carries uncommitted work across the rebase: git stashes only when the tree is
+  dirty and reapplies that stash alone, never an older one. If the reapply conflicts (also
+  possible after `--continue`), git keeps it as a stash: resolve the conflict, tell the user, and
+  never drop the stash. If an untracked file would be overwritten, stop and tell the user.
 - Conflicts: resolve file by file, then `git rebase --continue`.
 - Never `git rebase --skip` or `--abort` without telling the user.
 
