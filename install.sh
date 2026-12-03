@@ -3,6 +3,7 @@
 # Usage: ./install.sh [-f] [config_dir ...]   (default: $CLAUDE_CONFIG_DIR or ~/.claude)
 #   -f  replace existing real directories (moved to <config_dir>/skills-backup/<name>,
 #       outside skills/ so Claude doesn't load the old copy as a duplicate skill)
+# Also removes this repo's own dangling links (a skill renamed or deleted here).
 set -euo pipefail
 
 force=0
@@ -20,6 +21,13 @@ targets=("$@")
 
 for cfg in "${targets[@]}"; do
   mkdir -p -- "${cfg}/skills"
+  for link in "${cfg}"/skills/*; do
+    # Only dangling links that point into this repo's skills/: never touch anything else.
+    if [[ -L "${link}" && ! -e "${link}" && "$(readlink "${link}")" == "${repo}/skills/"* ]]; then
+      rm -- "${link}"
+      echo "pruned ${link}"
+    fi
+  done
   for src in "${repo}"/skills/*/; do
     name="$(basename "${src}")"
     dest="${cfg}/skills/${name}"
