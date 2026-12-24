@@ -18,8 +18,12 @@ default settings and burn allowance for nothing.
 ## Steps
 
 1. **Check first, all read-only.** `command -v coderabbit` succeeds; `coderabbit auth status --agent`
-   exits 0 and reports `authenticated: true`; `coderabbit usage --agent` reports
-   `includedReviews.remaining` above 0. If any check fails, fall back to the hosted re-request,
+   exits 0 and reports `authenticated: true`, with a `currentOrg.name` equal (ignoring case) to
+   `{owner}` from `SKILL.md` Step 1; `coderabbit usage --agent` reports
+   `includedReviews.remaining` above 0. The active organization is one setting for the whole
+   machine, so a mismatch would send this repository's code through another organization's
+   account. On a mismatch, tell the user both names and that `coderabbit auth org` switches it;
+   never switch it yourself. If any check fails, fall back to the hosted re-request,
    or, when Step 1a found the PR rate-limited, to the different-model subagent. Wherever this file
    says "fall back to the hosted re-request", the same exception applies.
 2. **Pass `--deep`.** In one probe, a planted change with two violations of repository-specific
