@@ -19,7 +19,8 @@ default settings and burn allowance for nothing.
 
 1. **Check first, all read-only.** `command -v coderabbit` succeeds; `coderabbit auth status --agent`
    exits 0 and reports `authenticated: true`, with a `currentOrg.name` equal (ignoring case) to
-   `{owner}` from `SKILL.md` Step 1; `coderabbit usage --agent` reports
+   the owner in `gh pr view <PR> --json url` (the base repository, so a fork's `origin` cannot
+   pass for it); `coderabbit usage --agent` reports
    `includedReviews.remaining` above 0. The active organization is one setting for the whole
    machine, so a mismatch would send this repository's code through another organization's
    account. On a mismatch, tell the user both names and that `coderabbit auth org` switches it;
