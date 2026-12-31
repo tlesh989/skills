@@ -14,7 +14,7 @@ arguments:
 Fetch every review finding, triage, fix the valid ones, validate, push, answer the rest on-thread,
 and post a summary. Stop only for destructive changes or before dismissing a human's review.
 
-If this session carries unrelated prior context, consider `/clear` first. Skip that if continuing
+If this session carries unrelated prior context, consider starting a fresh session (or `/clear`) first. Skip that if continuing
 work already in progress on this PR.
 
 ## Step 1 — Identify the PR and fetch all findings
@@ -84,7 +84,7 @@ hour, and a re-review of a large PR spends one. A local review by a subagent on 
 costs nothing against that budget and, unlike an incremental bot pass, can be pointed at the whole
 PR. So the bot gets the review it runs when the PR opens, and local reviews carry the fix rounds.
 
-**How to run a local review:** spawn one read-only `general-purpose` Agent with a `model` different
+**How to run a local review:** spawn one read-only subagent with a model different
 from this session's. No edits, commits, or GitHub posts. Give it the scope (below) and ask for one
 ranked pass, most severe first. Each finding needs lines, severity (Critical/Major/Minor), a failure
 scenario, a fix, and VERIFIED (reproduced) or BELIEVED. End with a merge verdict. Verify its
@@ -148,7 +148,7 @@ For each finding, decide:
 | Broken convention (per the repo's instructions) | Contradicts established project patterns |
 | Clear improvement | Generated output (codegen, `dist/`, terraform-docs blocks), lockfiles, symlinked or vendored files — fix the source or regenerate instead |
 
-If genuinely ambiguous, apply it. Spawn one Agent per file when there are many findings; give each
+If genuinely ambiguous, apply it. Spawn one subagent per file when there are many findings; give each
 the finding verbatim, the file:line, and the thread IDs, and have it return VALID/SKIP plus a
 one-or-two-sentence public rationale. Workers edit but do NOT commit.
 
@@ -272,7 +272,7 @@ misjudge the window. Report what you actually saw, timestamped: findings fixed, 
 review dismissed, CI result. Then say plainly that a re-review is expected and not yet seen. Never
 call a PR "clear", "clean", "done", or "unblocked" on a review that may not have run;
 `reviewDecision: REVIEW_REQUIRED` means a human approval is still needed. One `gh pr view` status
-read is fine. For unattended convergence, suggest `/loop /fix-pr <PR>` and ask before assuming.
+read is fine. For unattended convergence, suggest a recurring schedule (`/schedule` with `/fix-pr <PR>` in Antigravity, or `/loop /fix-pr <PR>` in Claude Code) and ask before assuming.
 
 ## Rules
 
