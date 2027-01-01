@@ -1,6 +1,6 @@
 # Skills repo
 
-Personal Claude Code skills, published publicly and installed by symlink.
+Personal AI agent skills (Antigravity, Claude Code, Codex, etc.), published publicly and installed by symlink.
 
 - Each skill is `skills/<name>/SKILL.md`. Frontmatter needs `name` equal to the directory and a
   `description`; spell it `user-invocable`, not `user-invokable`.
@@ -10,6 +10,7 @@ Personal Claude Code skills, published publicly and installed by symlink.
 - GitHub Actions: pin third-party actions to a full commit SHA; keep `permissions` least-privilege.
 - Branches `feat/`, `fix/`, `chore/`; conventional commits with the skill as scope
   (`feat(fix-pr): ...`); PRs to `main`. CodeRabbit reviews PRs on GitHub (`.coderabbit.yaml`).
-- `install.sh` symlinks every skill into a Claude config dir, so the installed skills are whatever
-  this checkout has: switching branches here changes them for every session. Renaming or removing a
-  skill is cleaned up by rerunning `install.sh`, which prunes its own dangling links.
+- `install.sh` symlinks every skill into one or more agent config dirs (e.g. `~/.gemini/config`, `~/.claude`),
+  so the installed skills are whatever this checkout has: switching branches here changes them for
+  every session. Renaming or removing a skill is cleaned up by rerunning `install.sh`, which prunes
+  its own dangling links.

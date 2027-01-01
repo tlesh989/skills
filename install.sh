@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Symlink every skill in this repo into a Claude config dir's skills/ folder.
-# Usage: ./install.sh [-f] [config_dir ...]   (default: $CLAUDE_CONFIG_DIR or ~/.claude)
+# Symlink every skill in this repo into one or more agent config dirs' skills/ folder
+# (e.g. ~/.gemini/config for Antigravity, ~/.claude for Claude Code, ~/.agents).
+# Usage: ./install.sh [-f] [config_dir ...]
+#   With no directories: uses $CLAUDE_CONFIG_DIR if set; otherwise targets any
+#   existing ~/.gemini/config and ~/.claude dirs (defaulting to ~/.gemini/config).
 #   -f  replace existing real directories (moved to <config_dir>/skills-backup/<name>,
-#       outside skills/ so Claude doesn't load the old copy as a duplicate skill)
+#       outside skills/ so agents don't load the old copy as a duplicate skill)
 # Also removes this repo's own dangling links (a skill renamed or deleted here).
 set -euo pipefail
 
@@ -17,7 +20,15 @@ shift $((OPTIND - 1))
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 targets=("$@")
-[[ ${#targets[@]} -gt 0 ]] || targets=("${CLAUDE_CONFIG_DIR:-${HOME}/.claude}")
+if [[ ${#targets[@]} -eq 0 ]]; then
+  if [[ -n "${CLAUDE_CONFIG_DIR:-}" ]]; then
+    targets=("${CLAUDE_CONFIG_DIR}")
+  else
+    [[ -d "${HOME}/.gemini/config" ]] && targets+=("${HOME}/.gemini/config")
+    [[ -d "${HOME}/.claude" ]] && targets+=("${HOME}/.claude")
+    [[ ${#targets[@]} -gt 0 ]] || targets=("${HOME}/.gemini/config")
+  fi
+fi
 
 for cfg in "${targets[@]}"; do
   mkdir -p -- "${cfg}/skills"
