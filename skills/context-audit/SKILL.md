@@ -37,8 +37,8 @@ smallest. Run checks in parallel where possible.
 
 ### MCP Servers
 
-Each server loads full tool definitions into context every turn
-(~15,000-20,000 tokens each).
+Servers whose tools load up front cost context on every turn; deferred
+tools cost only their names until used. Take the real figure from /context.
 
 - Count configured servers from settings.json
 - Flag any with CLI alternatives (Playwright, Google Workspace, GitHub
@@ -47,7 +47,7 @@ Each server loads full tool definitions into context every turn
 
 ### CLAUDE.md
 
-Read all CLAUDE.md files (project root, .claude/, ~/.claude/).
+Read all CLAUDE.md files (project root, .claude/, and the user config dir: `$CLAUDE_CONFIG_DIR`, default `~/.claude/`).
 Count lines. Then read every rule and test against five filters:
 
 | Filter | Flag when... |
